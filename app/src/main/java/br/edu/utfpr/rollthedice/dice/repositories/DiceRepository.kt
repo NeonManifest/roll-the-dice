@@ -16,4 +16,5 @@ interface DiceRepository {
     fun getStandardDiceCount(): Map<Int, Int>
     fun getDualityDiceCount(): Int
     fun getAllDice(): List<Dice>
+    fun rollSingle(index: Int): DiceResult
 }

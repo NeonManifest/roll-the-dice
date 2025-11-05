@@ -6,6 +6,7 @@ import br.edu.utfpr.rollthedice.dice.strategies.StandardDiceStrategy
 import br.edu.utfpr.rollthedice.dice.strategies.DualityDiceStrategy
 import br.edu.utfpr.rollthedice.dice.models.DiceResult
 
+
 class DefaultDiceRepository : DiceRepository {
     private val _diceList = mutableListOf<Dice>()
 
@@ -56,5 +57,12 @@ class DefaultDiceRepository : DiceRepository {
 
     override fun getDualityDiceCount(): Int {
         return _diceList.count { it.type == "Duality" }
+    }
+
+    override fun rollSingle(index: Int): DiceResult {
+        if (index < 0 || index >= _diceList.size) {
+            throw IndexOutOfBoundsException("No dice at index $index")
+        }
+        return _diceList[index].roll()
     }
 }

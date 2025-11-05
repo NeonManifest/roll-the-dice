@@ -67,4 +67,10 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.test.manifest)
 
+    implementation(libs.androidx.animation)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.core.splashscreen)
+    implementation(libs.androidx.compose.material.v154)
+    implementation(libs.androidx.compose.foundation.v154)
+
 }

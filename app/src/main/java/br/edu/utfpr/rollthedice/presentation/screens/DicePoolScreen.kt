@@ -97,7 +97,6 @@ fun DicePoolScreen(
                 Text(
                     text = poolStateText,
                     style = MaterialTheme.typography.caption3,
-                    maxLines = 1,
                     softWrap = false,
                     overflow = TextOverflow.Ellipsis
                 )
