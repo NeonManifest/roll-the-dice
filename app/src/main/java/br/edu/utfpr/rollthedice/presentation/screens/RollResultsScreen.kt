@@ -23,7 +23,9 @@ import br.edu.utfpr.rollthedice.presentation.theme.BlueLightPrimary
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import br.edu.utfpr.rollthedice.R
 import br.edu.utfpr.rollthedice.presentation.theme.Blue600
 import br.edu.utfpr.rollthedice.presentation.theme.Blue900
 
@@ -100,13 +102,13 @@ fun RollResultsScreen(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = "Make a throwing motion!",
+                        text = stringResource(id = R.string.throwPrompt),
                         style = MaterialTheme.typography.title3,
                         color = BlueLightPrimary
                     )
 
                     Text(
-                        text = "Shake your watch to roll your dice",
+                        text = stringResource(id = R.string.throwSubtitle),
                         style = MaterialTheme.typography.caption1,
                         color = Blue500
                     )
@@ -122,7 +124,7 @@ fun RollResultsScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = if (rollState == RollState.Rolling) "Rolling..." else "Results",
+                        text = if (rollState == RollState.Rolling) stringResource(id = R.string.rolling) else stringResource(id = R.string.results),
                         style = MaterialTheme.typography.title2,
                         modifier = Modifier.fillMaxWidth().padding(10.dp),
                         textAlign = TextAlign.Center,

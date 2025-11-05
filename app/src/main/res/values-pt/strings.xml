@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Roll the Dice</string>
+    <string name="back">Voltar</string>
+    <string name="throwPrompt">Faça o movimento de jogar os dados!</string>
+    <string name="throwSubtitle">Balance o relógio para jogar os dados</string>
+    <string name="rolling">Rolando…</string>
+    <string name="results">Resultados</string>
+    <string name="clearPool">Limpar Dados</string>
+    <string name="poolEmpty">Sem dados no pool</string>
+    <string name="roll_dice">Rolar Dados</string>
+    <string name="clear_pool">Limpar Dados</string>
+    <string name="dice_pool_empty">Pool de dados vazia</string>
+</resources>

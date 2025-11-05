@@ -13,12 +13,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material.Text
 import androidx.wear.compose.material.Button
 import androidx.wear.compose.material.ButtonDefaults
 import androidx.wear.compose.material.MaterialTheme
+import br.edu.utfpr.rollthedice.R
 import br.edu.utfpr.rollthedice.dice.models.DicePool
 
 @Composable
@@ -34,13 +36,17 @@ fun DicePoolScreen(
         val diceByType = DicePool.pool.getDiceCountByType()
 
         if (totalDice == 0) {
-            "Pool: Empty"
+            ""
         } else {
             val diceText = diceByType.entries.joinToString(", ") { (type, count) ->
                 "$count$type"
             }
             diceText
         }
+    }
+
+    val isPoolEmpty = remember(poolUpdateTrigger) {
+        DicePool.pool.getTotalDiceCount() == 0
     }
 
     Box(
@@ -56,9 +62,18 @@ fun DicePoolScreen(
             Button(
                 onClick = onNavigateToResults,
                 modifier = Modifier.fillMaxWidth(),
-                shape = RectangleShape
+                shape = RectangleShape,
+                enabled = !isPoolEmpty,
+                colors = if (isPoolEmpty) {
+                    ButtonDefaults.buttonColors(
+                        backgroundColor = MaterialTheme.colors.surface.copy(alpha = 0.5f),
+                        contentColor = MaterialTheme.colors.onSurface.copy(alpha = 0.5f)
+                    )
+                } else {
+                    ButtonDefaults.buttonColors()
+                }
             ) {
-                Text("Roll Dice")
+                Text(stringResource(R.string.roll_dice))
             }
 
             Row(
@@ -92,10 +107,10 @@ fun DicePoolScreen(
             Button(
                 onClick = { showClearButton = !showClearButton },
                 modifier = Modifier.fillMaxWidth().height(75.dp),
-                shape = RectangleShape
+                shape = RectangleShape,
             ) {
                 Text(
-                    text = poolStateText,
+                    text = if (isPoolEmpty) stringResource(R.string.poolEmpty) else poolStateText,
                     style = MaterialTheme.typography.caption3,
                     softWrap = false,
                     overflow = TextOverflow.Ellipsis
@@ -103,7 +118,6 @@ fun DicePoolScreen(
             }
         }
 
-        // Clear button - absolute positioned overlay
         if (showClearButton) {
             Box(
                 modifier = Modifier
@@ -123,24 +137,9 @@ fun DicePoolScreen(
                         contentColor = Color.White
                     )
                 ) {
-                    Text("Clear Pool")
+                    Text(stringResource(R.string.clear_pool))
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun getPoolStateText(): String {
-    val totalDice = DicePool.pool.getTotalDiceCount()
-    val diceByType = DicePool.pool.getDiceCountByType()
-
-    return if (totalDice == 0) {
-        "Pool: Empty"
-    } else {
-        val diceText = diceByType.entries.joinToString(", ") { (type, count) ->
-            "$count $type"
-        }
-        "Pool: $totalDice dice - $diceText"
     }
 }
